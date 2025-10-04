@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}История действий{% endblock %}
+
+{% block content %}
+<div style="
+    max-width: 700px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    font-family: Arial, sans-serif;
+">
+    <h2 style="
+        text-align: center;
+        margin-bottom: 25px;
+        color: #2193b0;
+    "> История ваших действий</h2>
+
+    <form method="get" style="margin-bottom: 25px; display: flex; align-items: center; gap: 10px;">
+        <label for="action" style="font-weight: bold;">Фильтр по действию:</label>
+        <select name="action" id="action" onchange="this.form.submit()" style="
+            padding: 6px 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        ">
+            <option value="">Все</option>
+            {% for act in actions %}
+                <option value="{{ act }}" {% if request.GET.action == act %}selected{% endif %}>
+                    {{ act }}
+                </option>
+            {% endfor %}
+        </select>
+        <noscript><button type="submit" style="
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            background-color: #2193b0;
+            color: #fff;
+            cursor: pointer;
+        ">Применить</button></noscript>
+    </form>
+
+    {% if logs %}
+        <ul style="list-style: none; padding: 0;">
+            {% for log in logs %}
+                <li style="
+                    border-bottom: 1px solid #ccc;
+                    margin-bottom: 10px;
+                    padding: 10px;
+                    border-radius: 6px;
+                    transition: background 0.3s;
+                " onmouseover="this.style.backgroundColor='#f0f8ff'" onmouseout="this.style.backgroundColor='transparent'">
+                    <strong>{{ log.timestamp|date:"d.m.Y H:i" }}</strong> → {{ log.action }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p style="text-align: center; font-style: italic; color: #555;">История действий пуста.</p>
+    {% endif %}
+</div>
+{% endblock %}
+

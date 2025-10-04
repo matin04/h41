@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="auth-container" style="
+    max-width: 400px;
+    margin: 60px auto;
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    font-family: Arial, sans-serif;
+">
+    <h2 style="
+        text-align: center;
+        margin-bottom: 30px;
+        color: #2193b0;
+    ">Регистрация</h2>
+
+    <form method="post" style="display: flex; flex-direction: column; gap: 15px;">
+        {% csrf_token %}
+        {{ form.as_p }}
+        
+        <button type="submit" style="
+            background-color: #2193b0;
+            color: #fff;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        " onmouseover="this.style.backgroundColor='#6dd5ed'" onmouseout="this.style.backgroundColor='#2193b0'">
+            Зарегистрироваться
+        </button>
+    </form>
+</div>
+{% endblock %}
+
